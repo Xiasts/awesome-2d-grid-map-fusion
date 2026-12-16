@@ -33,10 +33,12 @@ A curated collection of **public datasets and papers for multi-robot 2D occupanc
 | [CMU CoBots](http://www.cs.cmu.edu/~coral/cobot/data.html) | CMU CORAL Lab | Gates Hillman Center + Newell-Simon Hall, real robot fleet | LaserScan + Odometry (laser model not stated) | ROS bag | Localization messages + maps |
 | [OpenLORIS-Scene](https://lifelong-robotic-vision.github.io/dataset/scene) | Tsinghua / Intel | Office + corridor, repeated traversals | 2D LiDAR 40 FPS, 270° FOV + base odometry 20 FPS | ROS bag | OptiTrack (office) / offline SLAM |
 | [LILocBench](https://www.ipb.uni-bonn.de/html/projects/localization_benchmark/) | Univ. of Bonn | Office rooms + kitchen + hallway, long-term change | 2× SICK TIM781S 15 Hz + wheel odometry 15 Hz | ROS bag | AprilTag global-frame poses (TUM format) + occupancy map |
-| [Freiburg Building 101](https://hdl.handle.net/1721.1/62289) | Univ. of Freiburg | Entrance hall + corridors, autonomous exploration | SICK laser (model not stated) + odometry | CARMEN log | CARMEN map files |
 | [Bremen Cartesium](https://hdl.handle.net/1721.1/62263) | Univ. of Bremen | Same building, 3 runs at different times | LMS laser + odometry | CARMEN log (raw + RBPF-corrected) | Corrected logs as reference |
 | [DIIGA Ancona](https://hdl.handle.net/1721.1/62259) | Univ. Politecnica delle Marche | Department floor, ≈47×47 m | Sick LMS + odometry | CARMEN log + corrected clf + map | Vasco-corrected clf |
 | [ISR-FCTUC Coimbra](https://hdl.handle.net/1721.1/62280) | Univ. of Coimbra | ≈80×30 m, overlapping sequences by design | 2× SICK LMS 200 + corrected odometry | CARMEN log | Corrected odometry included |
+| [GP-SLAM 2D (ZJU Indoor)](https://github.com/RuanJY/GP-SLAM-2D_dataset) | Zhejiang University | Student activity center 41×34 m + science building floor, loop corridors | Hokuyo UTM-30LX-EW 40 Hz, 270° + wheel odometry + IMU | ROS bag | Closed-loop reference (start = end) |
+| [Semantic2D](https://zenodo.org/records/18350696) | Temple University / HKU | 6 indoor environments, 70 min, 82,632 scans | 2D LiDAR 20 Hz with intensity + wheel odometry / TF | ROS bag | AMCL poses, global grid map, 9-class per-point semantic labels |
+| [Freiburg Building 052 / Albert-B](https://dspace.mit.edu/handle/1721.1/62291) | Univ. of Freiburg | Lab + multi-office corridors | SICK LMS 180° + wheel odometry | CARMEN log | — |
 
 Notes:
 
@@ -46,21 +48,22 @@ Notes:
 - **LILocBench** — 21 sequences / 8824.9 s / 3034.8 m overall, including long-term-change and dynamics splits. Repeated similar offices create strong perceptual aliasing. Paper: Trekel et al., IROS 2025.
 - **Bremen Cartesium** — three runs through the same building with partially changed objects: a ready-made multi-session merge benchmark.
 - **ISR-FCTUC Coimbra** — recorded specifically as overlapping sequences to stress registration and loop closing — exactly the grid-fusion problem.
+- **GP-SLAM 2D (ZJU)** — clean, lightweight closed-loop sequences from Zhejiang University; good for module validation and ablations, few sequences.
+- **Semantic2D** — the only entry with per-point semantic labels (9 classes: walls, doors, furniture, pedestrians…), enabling semantic-augmented fusion experiments. Download the raw continuous rosbags, not the shuffled train/test tuples. arXiv:2409.09899.
+- **Freiburg Building 052 / Albert-B** — classic CARMEN log with laser + odometry + images from the Stachniss collection (DSpace handle 1721.1/62291).
 
 ### Tier B — usable with caveats
 
 | Dataset | Caveat |
 |---|---|
 | [Cartographer 2D Backpack — Deutsches Museum](https://google-cartographer-ros.readthedocs.io/en/latest/data.html) | Backpack: **no wheel odometry**, poses must be derived. Very large multi-floor halls; ~57 bags. |
-| [Cartographer PR2 — Willow Garage](https://google-cartographer-ros.readthedocs.io/en/latest/data.html) | Bag topics not listed on the official page; verify odometry with `rosbag info`. Avoid the 2011-08-03 bag flagged "Missing base laser data". |
 | [Rawseeds — Bicocca](http://www.rawseeds.org/rs/datasets/view/6) | Custom CSV distribution (torrent); conversion required. Two connected buildings + glass bridges. |
 | [COLD database](https://www.pronobis.pro/publications/ullah2007cold/) | Custom text format (`odom.tdf` / `scans.tdf`); conversion required. Freiburg + Saarbrücken parts only — Ljubljana had no laser. |
-| [Edmonton Convention Centre](https://hdl.handle.net/1721.1/62264) | CARMEN log + map verified; laser model, odometry content and scale not stated on the official page. |
-| Belgioioso Castle / Örebro / FHW Museum / Sieg Hall | Classic Stachniss-collection logs; per-dataset format and laser model not stated on the official page — verify file at download. |
 | [USC SAL200](https://hdl.handle.net/1721.1/62281) | Two tours of the same floor (clean two-submap pair); log format not stated in the record. |
 | [Stanford Gates](https://hdl.handle.net/1721.1/62252) | 30-min tour, SICK LMS 200; odometry presence and log format not explicitly stated. |
 | [STRANDS Care Home, Vienna](http://strands.acin.tuwien.ac.at/data.html) | >100 km over >120 days; file format / direct download not stated, access by email. |
 | [MHT Building, Lincoln](https://lcas.lincoln.ac.uk/nextcloud/shared/datasets/mht_rgbd.html) | Rosbags with 2D laser + odometry, but a small office — below benchmark scale. |
+| AIRLAB Polimi Indoor | SICK LMS200 rosbags from a Politecnico di Milano thesis dataset; **no public download** — email the authors. |
 | [L-CAS Multisensor People](https://lcas.lincoln.ac.uk/wp/research/data-sets-software/l-cas-multisensor-people-dataset/) | HOKUYO UTM-30LX rosbags, but only ≈12 min of moving trajectory. |
 
 ### Top 5 picks
